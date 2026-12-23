@@ -93,7 +93,7 @@
   .prop svg{ display:block; margin:0 auto; filter:drop-shadow(0 4px 4px rgba(0,0,0,.25)); }
 
   /* table + foods */
-  #table{ position:absolute; left:420px; width:680px; bottom:6%; height:47%; }
+  #table{ position:absolute; left:420px; width:680px; bottom:6%; height:47%; z-index:3; }
   #table-top{ position:absolute; left:0; right:0; top:34%; height:26px; background:linear-gradient(#b07a45,#8a5a2e); border-radius:12px; box-shadow:0 6px 0 rgba(0,0,0,.22); }
   #table-legs{ position:absolute; left:26px; right:26px; top:calc(34% + 26px); bottom:0; border-left:20px solid #6e4520; border-right:20px solid #6e4520; }
   #foods{ position:absolute; left:0; right:0; top:0; height:calc(34% + 14px); display:flex; align-items:flex-end; justify-content:space-around; padding:0 6px; }
@@ -115,19 +115,20 @@
   @keyframes floatUp{ to{ transform:translate(-50%,-52px); opacity:0; } }
 
   /* opponent */
-  #opp-wrap{ position:absolute; left:1130px; width:300px; bottom:9%; height:76%; pointer-events:none; }
-  #opp-svg{ width:100%; height:100%; display:block; filter:drop-shadow(0 8px 6px rgba(0,0,0,.3)); }
+  #opp-wrap{ position:absolute; left:610px; width:300px; bottom:27%; height:70%; pointer-events:none; z-index:1; }
+  #opp-svg{ width:100%; height:100%; display:block; filter:drop-shadow(0 8px 6px rgba(0,0,0,.3)); animation:turnIn .38s ease-out; transform-origin:50% 30%; }
+  @keyframes turnIn{ from{ transform:scaleX(.42) rotate(-2deg);} to{ transform:scaleX(1) rotate(0);} }
   #opp-svg .bob{ animation:bob 1.6s ease-in-out infinite; transform-origin:150px 300px; }
   #opp-svg .arm-work{ animation:work .55s ease-in-out infinite alternate; transform-origin:196px 196px; }
   #opp-svg .steam{ animation:steam 1.8s ease-in-out infinite; opacity:.8; }
   @keyframes bob{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-5px);} }
   @keyframes work{ from{ transform:rotate(-7deg);} to{ transform:rotate(9deg);} }
   @keyframes steam{ 0%{ transform:translateY(0); opacity:0;} 35%{ opacity:.85;} 100%{ transform:translateY(-16px); opacity:0;} }
-  #counter{ position:absolute; left:1075px; width:425px; bottom:0; height:30%; background:linear-gradient(#8a5a2e,#6e4520); border-top:16px solid #b07a45; border-radius:10px 10px 0 0; }
+  #counter{ position:absolute; left:500px; width:520px; bottom:31%; height:17%; z-index:0; background:linear-gradient(#8a5a2e,#6e4520); border-top:16px solid #b07a45; border-radius:10px 10px 0 0; }
   #counter::after{ content:""; position:absolute; inset:26px 18px auto; height:70px; background:repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 4px,transparent 4px 92px); border-radius:6px; }
-  #speech{ position:absolute; left:1085px; top:4%; max-width:330px; background:#fff; color:#333; font-weight:800; font-size:19px; border-radius:16px; padding:10px 16px; box-shadow:0 5px 14px rgba(0,0,0,.3); opacity:0; transform:scale(.85); transition:opacity .15s,transform .15s; z-index:6; pointer-events:none; }
+  #speech{ position:absolute; left:830px; top:3%; max-width:330px; background:#fff; color:#333; font-weight:800; font-size:19px; border-radius:16px; padding:10px 16px; box-shadow:0 5px 14px rgba(0,0,0,.3); opacity:0; transform:scale(.85); transition:opacity .15s,transform .15s; z-index:6; pointer-events:none; }
   #speech.show{ opacity:1; transform:scale(1); }
-  #speech::after{ content:""; position:absolute; right:52px; bottom:-12px; border:7px solid transparent; border-top-color:#fff; border-bottom:0; }
+  #speech::after{ content:""; position:absolute; left:52px; bottom:-12px; border:7px solid transparent; border-top-color:#fff; border-bottom:0; }
   #speech.alert{ background:#ffe1e1; color:#8f1616; }
 
   /* viewport overlays */
@@ -149,11 +150,24 @@
   .edge-ind.safe{ border-color:var(--good); color:#b9f4d4; }
   #newspaper{ position:absolute; left:50%; bottom:-6px; transform:translate(-50%,112%) rotate(-2deg); width:min(620px,92%); z-index:7; transition:transform .3s ease; pointer-events:none; filter:drop-shadow(0 -6px 16px rgba(0,0,0,.4)); }
   #newspaper.show{ transform:translate(-50%,16%) rotate(-2deg); }
-  #drop-fx{ position:absolute; left:820px; bottom:38%; font-size:0; z-index:6; pointer-events:none; opacity:0; }
+  #drop-fx{ position:absolute; left:700px; bottom:38%; font-size:0; z-index:6; pointer-events:none; opacity:0; }
   #drop-fx.go{ animation:dropFx .8s ease-in forwards; }
   @keyframes dropFx{ 0%{ opacity:1; transform:translateY(-70px) rotate(0);} 70%{ opacity:1; transform:translateY(96px) rotate(160deg);} 85%{ transform:translateY(84px) rotate(190deg);} 100%{ opacity:1; transform:translateY(96px) rotate(205deg);} }
   #wipe-fx{ position:absolute; right:14px; bottom:14px; z-index:9; background:rgba(20,24,38,.9); color:#fff; border-radius:12px; padding:8px 14px; font-weight:800; display:none; }
   #wipe-fx.show{ display:block; }
+
+
+  #mouth{ position:absolute; left:50%; bottom:2px; transform:translateX(-50%); width:168px; z-index:11; pointer-events:none; text-align:center; transition:transform .15s; filter:drop-shadow(0 6px 10px rgba(0,0,0,.45)); }
+  #mouth svg{ width:168px; height:92px; display:block; }
+  #mouth .mouth-label{ display:inline-block; margin-top:-16px; background:rgba(20,24,38,.88); color:#ffd9e2; border:2px solid #ff8fab; border-radius:99px; padding:1px 12px; font-size:12.5px; font-weight:800; }
+  #mouth.open{ transform:translateX(-50%) scale(1.14); }
+  #mouth.chew{ animation:chew .28s ease-in-out 3; }
+  @keyframes chew{ 0%,100%{ transform:translateX(-50%) scale(1.08,1);} 50%{ transform:translateX(-50%) scale(1.08,.78);} }
+  #drag-bite{ position:absolute; width:104px; z-index:12; pointer-events:none; transform:translate(-50%,-58%) rotate(-4deg); filter:drop-shadow(0 10px 10px rgba(0,0,0,.4)); display:none; text-align:center; }
+  #drag-bite svg{ width:104px; height:80px; display:block; }
+  #drag-bite .bite-tool{ display:inline-block; background:rgba(255,248,236,.95); border:2px solid rgba(90,64,32,.55); border-radius:99px; padding:0 10px; font-size:12px; font-weight:800; color:#3a2c1c; margin-top:-8px; }
+  #drag-bite .bite-prog{ height:10px; background:rgba(0,0,0,.5); border-radius:99px; overflow:hidden; margin-top:3px; }
+  #drag-bite .bite-prog i{ display:block; height:100%; width:0%; background:var(--warn); }
 
   /* view bar */
   #view-bar{ display:flex; align-items:center; gap:10px; background:var(--frame2); border:2px solid #39415e; border-radius:14px; padding:5px 12px; }
@@ -275,7 +289,7 @@
 
   <div id="status-row">
     <div id="opp-status" class="safe" role="status"><span class="dot"></span><span id="opp-status-text">相手は後ろを向いている</span><small id="opp-status-sub">今がチャンス！</small></div>
-    <div id="hint">食べ物を長押しでつまみ食い。相手が振り向いたら手を止めて！</div>
+    <div id="hint">食べ物を下の口までドラッグしてつまみ食い。相手が振り向いたらすぐ離して！</div>
   </div>
 
   <!-- Scene -->
@@ -286,16 +300,26 @@
       <div class="skirting"></div>
       <div id="decor"></div>
       <div id="props"></div>
+      <div id="counter"></div>
+      <div id="opp-wrap"></div>
       <div id="table">
         <div id="table-legs"></div>
         <div id="table-top"></div>
         <div id="foods"></div>
       </div>
-      <div id="counter"></div>
-      <div id="opp-wrap"></div>
       <div id="speech"></div>
       <div id="drop-fx"></div>
     </div>
+    <div id="mouth" aria-hidden="true">
+      <svg viewBox="0 0 200 110">
+        <path d="M14 52 Q58 6 100 34 Q142 6 186 52 Q150 104 100 104 Q50 104 14 52Z" fill="#e2546e" stroke="#b03050" stroke-width="4"/>
+        <ellipse id="mouth-hole" cx="100" cy="58" rx="46" ry="20" fill="#6e1428"/>
+        <path d="M62 70 Q100 92 138 70 Q124 88 100 88 Q76 88 62 70Z" fill="#ff8fab"/>
+        <path d="M58 46 Q100 60 142 46 L138 58 Q100 70 62 58Z" fill="#fff"/>
+      </svg>
+      <span class="mouth-label">ここへ持ってくる</span>
+    </div>
+    <div id="drag-bite" aria-hidden="true"></div>
     <div id="danger-vignette"></div>
     <button class="edge-ind" id="edge-left">◀ 相手</button>
     <button class="edge-ind" id="edge-right">相手 ▶</button>
@@ -360,7 +384,7 @@
     <h1>バレないようにつまみ食いするゲーム</h1>
     <p>相手の隙を見て、つまみ食いメーターをいっぱいにしよう。全部食べなくてOK、合計でたまればクリア。見られたらアウト！</p>
     <div class="how"><ul>
-      <li><b>食べ物を長押し</b>でつまみ食い。相手が振り向きそうになったらすぐ手を止める。</li>
+      <li><b>食べ物を画面下の口までドラッグ</b>して、口のところで少し待つとひと口食べられる。相手はテーブルの奥にいて、振り向きそうになったらすぐ離す。</li>
       <li><b>お菓子は包装を開けるところから。</b>袋や箱を長押しで開ける（音が出るので隙に！）。</li>
       <li><b>手</b>は速いけど汚れる。<b>箸・スプーン・フォーク</b>は料理との相性で速さが変わる。</li>
       <li>たまに<b>ハイタッチ</b>や<b>ティッシュ</b>を求められる。手が汚れたままだとバレるので、タオルで拭いてから応えよう。</li>
@@ -633,10 +657,10 @@ function decorHTML(stage){
   if(stage.id===0) return ''+
     '<div class="decor window" style="left:120px;top:9%;width:210px;height:180px"></div>'+
     '<div class="decor sign" style="left:420px;top:8%;width:170px;font-size:19px">今日の献立<br><span style="font-size:14px">唐揚げ・サラダ・プリン</span></div>'+
-    '<div class="decor shelf" style="left:700px;top:20%;width:240px;height:14px"></div>'+
-    '<div class="decor" style="left:716px;top:calc(20% - 52px);"> <svg width="40" height="52" viewBox="0 0 40 52"><rect x="11" y="2" width="18" height="8" rx="2" fill="#8a6a3f"/><path d="M8 14 h24 v32 q-12 6 -24 0z" fill="#d9e6ee" stroke="#9fc6dd" stroke-width="2"/><rect x="13" y="24" width="14" height="14" rx="3" fill="#f2b705"/></svg></div>'+
-    '<div class="decor" style="left:790px;top:calc(20% - 52px);"><svg width="34" height="52" viewBox="0 0 34 52"><rect x="13" y="2" width="8" height="12" fill="#5a7a4a"/><path d="M12 14 q-8 6 -8 14 v20 h26 v-20 q0 -8 -8 -14z" fill="#7fae6a" stroke="#5a8a4a" stroke-width="2"/><rect x="10" y="30" width="14" height="12" rx="2" fill="#fff8ec"/></svg></div>'+
-    '<div class="decor" style="left:862px;top:calc(20% - 52px);"><svg width="40" height="52" viewBox="0 0 40 52"><rect x="11" y="2" width="18" height="8" rx="2" fill="#8a6a3f"/><path d="M8 14 h24 v32 q-12 6 -24 0z" fill="#d9e6ee" stroke="#9fc6dd" stroke-width="2"/><rect x="13" y="24" width="14" height="14" rx="3" fill="#f2b705"/></svg></div>'+
+    '<div class="decor shelf" style="left:980px;top:20%;width:240px;height:14px"></div>'+
+    '<div class="decor" style="left:996px;top:calc(20% - 52px);"> <svg width="40" height="52" viewBox="0 0 40 52"><rect x="11" y="2" width="18" height="8" rx="2" fill="#8a6a3f"/><path d="M8 14 h24 v32 q-12 6 -24 0z" fill="#d9e6ee" stroke="#9fc6dd" stroke-width="2"/><rect x="13" y="24" width="14" height="14" rx="3" fill="#f2b705"/></svg></div>'+
+    '<div class="decor" style="left:1070px;top:calc(20% - 52px);"><svg width="34" height="52" viewBox="0 0 34 52"><rect x="13" y="2" width="8" height="12" fill="#5a7a4a"/><path d="M12 14 q-8 6 -8 14 v20 h26 v-20 q0 -8 -8 -14z" fill="#7fae6a" stroke="#5a8a4a" stroke-width="2"/><rect x="10" y="30" width="14" height="12" rx="2" fill="#fff8ec"/></svg></div>'+
+    '<div class="decor" style="left:1142px;top:calc(20% - 52px);"><svg width="40" height="52" viewBox="0 0 40 52"><rect x="11" y="2" width="18" height="8" rx="2" fill="#8a6a3f"/><path d="M8 14 h24 v32 q-12 6 -24 0z" fill="#d9e6ee" stroke="#9fc6dd" stroke-width="2"/><rect x="13" y="24" width="14" height="14" rx="3" fill="#f2b705"/></svg></div>'+
     '<div class="decor" style="left:60px;bottom:0;width:110px;height:52%;background:linear-gradient(#e8eef2,#c9d4dc);border-radius:12px 12px 0 0;border:3px solid #aab8c2"><div style="height:34%;border-bottom:4px solid #aab8c2"></div></div>'+
     '<div class="decor lamp" style="left:1010px;top:6%"></div>';
   if(stage.id===1) return ''+
@@ -648,11 +672,11 @@ function decorHTML(stage){
     '<div class="decor lamp" style="left:1060px;top:6%"></div>';
   return ''+
     '<div class="decor noren" style="left:90px;top:0;width:330px;height:150px"><i>つ</i><i>ま</i><i>み</i><i>食</i><i>い</i><i>亭</i></div>'+
-    '<div class="decor sign" style="left:520px;top:8%;width:200px;font-size:18px">本日のおすすめ<br><span style="font-size:14px">寿司・パスタ・ケーキ</span></div>'+
-    '<div class="decor shelf" style="left:790px;top:22%;width:230px;height:14px"></div>'+
-    '<div class="decor" style="left:806px;top:calc(22% - 54px);"><svg width="34" height="52" viewBox="0 0 34 52"><rect x="13" y="2" width="8" height="12" fill="#5a7a4a"/><path d="M12 14 q-8 6 -8 14 v20 h26 v-20 q0 -8 -8 -14z" fill="#7fae6a" stroke="#5a8a4a" stroke-width="2"/><rect x="10" y="30" width="14" height="12" rx="2" fill="#fff8ec"/></svg></div>'+
-    '<div class="decor" style="left:880px;top:calc(22% - 54px);"><svg width="44" height="40" viewBox="0 0 44 40"><path d="M6 10 h32 l-4 26 h-24z" fill="#fff" stroke="#c9b8a0" stroke-width="2"/><ellipse cx="22" cy="10" rx="16" ry="4" fill="#8ac47a"/></svg></div>'+
-    '<div class="decor" style="left:950px;top:calc(22% - 54px);"><svg width="40" height="52" viewBox="0 0 40 52"><rect x="11" y="2" width="18" height="8" rx="2" fill="#8a6a3f"/><path d="M8 14 h24 v32 q-12 6 -24 0z" fill="#d9e6ee" stroke="#9fc6dd" stroke-width="2"/><rect x="13" y="24" width="14" height="14" rx="3" fill="#f2b705"/></svg></div>'+
+    '<div class="decor sign" style="left:350px;top:8%;width:200px;font-size:18px">本日のおすすめ<br><span style="font-size:14px">寿司・パスタ・ケーキ</span></div>'+
+    '<div class="decor shelf" style="left:980px;top:22%;width:230px;height:14px"></div>'+
+    '<div class="decor" style="left:996px;top:calc(22% - 54px);"><svg width="34" height="52" viewBox="0 0 34 52"><rect x="13" y="2" width="8" height="12" fill="#5a7a4a"/><path d="M12 14 q-8 6 -8 14 v20 h26 v-20 q0 -8 -8 -14z" fill="#7fae6a" stroke="#5a8a4a" stroke-width="2"/><rect x="10" y="30" width="14" height="12" rx="2" fill="#fff8ec"/></svg></div>'+
+    '<div class="decor" style="left:1070px;top:calc(22% - 54px);"><svg width="44" height="40" viewBox="0 0 44 40"><path d="M6 10 h32 l-4 26 h-24z" fill="#fff" stroke="#c9b8a0" stroke-width="2"/><ellipse cx="22" cy="10" rx="16" ry="4" fill="#8ac47a"/></svg></div>'+
+    '<div class="decor" style="left:1140px;top:calc(22% - 54px);"><svg width="40" height="52" viewBox="0 0 40 52"><rect x="11" y="2" width="18" height="8" rx="2" fill="#8a6a3f"/><path d="M8 14 h24 v32 q-12 6 -24 0z" fill="#d9e6ee" stroke="#9fc6dd" stroke-width="2"/><rect x="13" y="24" width="14" height="14" rx="3" fill="#f2b705"/></svg></div>'+
     '<div class="decor lamp" style="left:330px;top:24%"></div>'+
     '<div class="decor lamp" style="left:1080px;top:5%"></div>';
 }
@@ -777,7 +801,7 @@ function buildScene(stage){
   var foodsEl=$("foods"); foodsEl.innerHTML="";
   G.foods.forEach(function(f){
     var b=document.createElement("button");
-    b.className="food"; b.setAttribute("aria-label", f.name+(f.pack?"（未開封。長押しで開ける）":"（長押しでつまみ食い）"));
+    b.className="food"; b.setAttribute("aria-label", f.name+(f.pack?"（未開封。長押しで開ける）":"（下の口までドラッグでつまみ食い）"));
     b.innerHTML='<span class="badge" '+(f.pack?'':'style="display:none"')+'>'+(f.pack?"未開封":"")+'</span>'+
       '<span class="art">'+foodArt(f)+'</span>'+
       '<span class="fname">'+f.name+'</span>'+
@@ -800,7 +824,7 @@ function buildScene(stage){
   $("event-banner").classList.remove("show");
   $("newspaper").classList.remove("show");
   $("news-btn").classList.remove("on");
-  setHint("食べ物を長押しでつまみ食い。相手が振り向いたら手を止めて！");
+  setHint("食べ物を下の口までドラッグしてつまみ食い。相手が振り向いたらすぐ離して！");
 }
 function renderFood(f){
   f.artEl.innerHTML=foodArt(f);
@@ -887,13 +911,13 @@ function applyPan(){
 function updateEdge(){
   if(!G) return;
   var vp=$("scene-viewport"), m=panMetrics();
-  var oppCenter=1280*m.s-G.pan*m.maxPan;
+  var oppCenter=760*m.s-G.pan*m.maxPan;
   var right=$("edge-right"), left=$("edge-left");
   var cls=(G.oppState==="look"||G.oppState==="event")?"danger":(G.oppState==="warn"||G.oppState==="glance")?"":"safe";
   right.className="edge-ind"+(oppCenter>vp.clientWidth-10?" show "+cls:"");
   left.className="edge-ind"+(oppCenter<40?" show "+cls:"");
 }
-function panToOpp(){ if(G){ G.pan=1; applyPan(); } }
+function panToOpp(){ if(G){ G.pan=0.46; applyPan(); } }
 $("edge-right").addEventListener("click",panToOpp);
 $("edge-left").addEventListener("click",panToOpp);
 $("view-range").addEventListener("input",function(e){ if(G){ G.pan=e.target.value/100; applyPan(); } });
@@ -929,7 +953,29 @@ function toolFit(f){
   if(sp>=0.5) return "相性△ ちょっと遅い";
   return "相性× かなり遅い・音も出る";
 }
+function showDragBite(f,x,y){
+  var d=$("drag-bite");
+  d.innerHTML=foodArt(f)+'<span class="bite-tool">'+TOOLS[G.tool]+'で運んでる</span><div class="bite-prog"><i></i></div>';
+  d.style.display="block"; moveDragBite(x,y);
+}
+function moveDragBite(x,y){
+  var vp=$("scene-viewport"), r=vp.getBoundingClientRect(), d=$("drag-bite");
+  d.style.left=(x-r.left)+"px"; d.style.top=(y-r.top)+"px";
+  var mr=$("mouth").getBoundingClientRect();
+  var cx=mr.left+mr.width/2, cy=mr.top+mr.height/2;
+  var near=Math.abs(x-cx)<mr.width*0.62 && Math.abs(y-cy)<mr.height*0.85;
+  if(G&&G.action&&G.action.type==="eat"){
+    G.action.atMouth=near;
+    $("mouth").classList.toggle("open",near);
+    if(near) setHint("口に入れてる… そのまま少し待って！");
+  }
+}
+function hideDragBite(){
+  $("drag-bite").style.display="none";
+  $("mouth").classList.remove("open");
+}
 function attachHold(el,f){
+  var dragging=false;
   function start(e){
     e.preventDefault(); audio();
     if(!G||!G.playing||G.over) return;
@@ -943,25 +989,48 @@ function attachHold(el,f){
       SFX.crinkle();
       return;
     }
-    G.action={type:"eat",food:f,progress:0};
+    dragging=true;
+    G.action={type:"eat",food:f,progress:0,atMouth:false};
     el.classList.add("holding");
-    setHint(f.name+"を"+TOOLS[G.tool]+"でつまみ食い中（"+toolFit(f)+"）");
+    try{ el.setPointerCapture(e.pointerId); }catch(err){}
+    showDragBite(f,e.clientX,e.clientY);
+    setHint(f.name+"を"+TOOLS[G.tool]+"で下の口まで持っていこう（"+toolFit(f)+"）");
+  }
+  function move(e){
+    if(!dragging||!G||!G.action||G.action.food!==f) return;
+    e.preventDefault();
+    moveDragBite(e.clientX,e.clientY);
   }
   function stop(){
-    if(G&&G.action&&G.action.food===f){ G.action=null; }
+    dragging=false;
+    if(G&&G.action&&G.action.food===f){
+      if(G.action.type==="eat"&&!G.action.atMouth) setHint("口まで持っていくと食べられるよ。");
+      G.action=null;
+    }
+    hideDragBite();
     el.classList.remove("holding");
     f.progEl.style.width="0%";
   }
   el.addEventListener("pointerdown",start);
+  el.addEventListener("pointermove",move);
   el.addEventListener("pointerup",stop);
-  el.addEventListener("pointerleave",stop);
+  el.addEventListener("pointerleave",function(){ if(!dragging) stop(); });
   el.addEventListener("pointercancel",stop);
-  el.addEventListener("keydown",function(e){ if((e.key===" "||e.key==="Enter")&&!e.repeat) start(e); });
+  el.addEventListener("keydown",function(e){
+    if((e.key===" "||e.key==="Enter")&&!e.repeat){
+      start(e);
+      if(G&&G.action&&G.action.type==="eat"){
+        var r=$("mouth").getBoundingClientRect();
+        moveDragBite(r.left+r.width/2,r.top+r.height/2);
+      }
+    }
+  });
   el.addEventListener("keyup",function(e){ if(e.key===" "||e.key==="Enter") stop(); });
   el.addEventListener("contextmenu",function(e){ e.preventDefault(); });
 }
 function stopAction(){
   if(G&&G.action){ G.action.food.el.classList.remove("holding"); G.action.food.progEl.style.width="0%"; G.action=null; }
+  hideDragBite();
 }
 function addSuspicion(n){
   G.suspicion=clamp(G.suspicion+n,0,100);
@@ -972,15 +1041,18 @@ function biteDone(f){
   G.eat+=f.value; G.bites++; f.remaining--;
   if(G.tool==="hand") G.dirty=clamp(G.dirty+f.dirty,0,100);
   SFX.munch();
+  var mouthEl=$("mouth"); mouthEl.classList.remove("chew"); void mouthEl.offsetWidth; mouthEl.classList.add("chew");
   var pt=document.createElement("span"); pt.className="float-pt"; pt.textContent="+"+f.value;
   f.el.appendChild(pt); setTimeout(function(){ pt.remove(); },980);
   renderFood(f); updateHUD();
+  stopAction();
   if(G.eat>=G.stage.target){ clearStage(); return; }
-  if(f.remaining<=0){ stopAction(); setHint(f.name+"は食べ切った。他のものをつまもう。"); }
+  if(f.remaining<=0){ setHint(f.name+"は食べ切った。他のものをつまもう。"); }
+  else setHint("ひと口食べた！ また口まで持っていこう。");
 }
 function openDone(f){
   f.opened=true; stopAction(); renderFood(f); SFX.open();
-  setHint(f.name+"を開けた！ 長押しでつまみ食いできる。");
+  setHint(f.name+"を開けた！ 下の口までドラッグしてつまみ食いしよう。");
   if(G.oppState==="glance"||G.oppState==="warn"){ addSuspicion(8); say("今の音、なに？",false,1.6); }
 }
 
@@ -1185,8 +1257,14 @@ function loop(ts){
       need=1.05;
       if(f.speed[G.tool]<0.5&&(st==="busy"||st==="back"||st==="glance")) addSuspicion(2.2*dt);
     }
-    a.progress+=dt*speed/need;
+    if(a.type==="eat"&&!a.atMouth){
+      a.progress=Math.max(0,a.progress-dt*1.5);
+    } else {
+      a.progress+=dt*speed/need;
+    }
     f.progEl.style.width=clamp(a.progress*100,0,100)+"%";
+    var biteBar=$("drag-bite").querySelector(".bite-prog i");
+    if(biteBar) biteBar.style.width=clamp(a.progress*100,0,100)+"%";
     if(a.progress>=1){
       a.progress=0; f.progEl.style.width="0%";
       if(a.type==="open") openDone(f); else biteDone(f);

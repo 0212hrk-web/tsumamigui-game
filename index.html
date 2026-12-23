@@ -68,9 +68,9 @@
   #scene-viewport{
     position:relative; flex:1 1 auto; min-height:330px; border-radius:20px; overflow:hidden;
     border:4px solid #0e1119; box-shadow:0 10px 30px rgba(0,0,0,.45);
-    touch-action:none; user-select:none; -webkit-user-select:none; background:#87b5d6;
+    touch-action:none; user-select:none; -webkit-user-select:none; background:#87b5d6; perspective:760px; perspective-origin:50% 42%;
   }
-  #pano{ position:absolute; top:0; left:0; height:100%; width:1500px; will-change:transform; transform-origin:0 0; }
+  #pano{ position:absolute; top:0; left:0; height:100%; width:1500px; will-change:transform; transform-origin:50% 42%; transform-style:preserve-3d; }
   #pano .wall{ position:absolute; left:0; right:0; top:0; height:66%; }
   #pano .floor{ position:absolute; left:0; right:0; bottom:0; height:34%; }
   #pano .skirting{ position:absolute; left:0; right:0; top:66%; height:10px; background:rgba(0,0,0,.18); }
@@ -168,6 +168,14 @@
   #drag-bite .bite-tool{ display:inline-block; background:rgba(255,248,236,.95); border:2px solid rgba(90,64,32,.55); border-radius:99px; padding:0 10px; font-size:12px; font-weight:800; color:#3a2c1c; margin-top:-8px; }
   #drag-bite .bite-prog{ height:10px; background:rgba(0,0,0,.5); border-radius:99px; overflow:hidden; margin-top:3px; }
   #drag-bite .bite-prog i{ display:block; height:100%; width:0%; background:var(--warn); }
+
+
+  #fp-frame{ position:absolute; inset:0; z-index:6; pointer-events:none;
+    box-shadow:inset 0 -46px 54px -18px rgba(40,20,5,.55), inset 34px 0 44px -22px rgba(0,0,0,.5), inset -34px 0 44px -22px rgba(0,0,0,.5), inset 0 26px 34px -20px rgba(0,0,0,.45);
+    border-radius:16px; }
+  #fp-table-edge{ position:absolute; left:-4%; right:-4%; bottom:-34px; height:74px; z-index:5; pointer-events:none;
+    background:linear-gradient(rgba(122,78,38,0),#7a4e26 34%,#5d3a1a); border-radius:50% 50% 0 0/100% 100% 0 0;
+    box-shadow:0 -8px 22px rgba(0,0,0,.35); opacity:.92; }
 
   /* view bar */
   #view-bar{ display:flex; align-items:center; gap:10px; background:var(--frame2); border:2px solid #39415e; border-radius:14px; padding:5px 12px; }
@@ -320,6 +328,7 @@
       <span class="mouth-label">ここへ持ってくる</span>
     </div>
     <div id="drag-bite" aria-hidden="true"></div>
+    <div id="fp-table-edge" aria-hidden="true"></div><div id="fp-frame" aria-hidden="true"></div>
     <div id="danger-vignette"></div>
     <button class="edge-ind" id="edge-left">◀ 相手</button>
     <button class="edge-ind" id="edge-right">相手 ▶</button>
@@ -353,7 +362,7 @@
 
   <!-- View control -->
   <div id="view-bar">
-    <span class="lbl">視点</span>
+    <span class="lbl">視点（ドラッグで見渡す）</span>
     <button class="view-btn" id="view-left" aria-label="左を見る">◀</button>
     <input type="range" id="view-range" min="0" max="100" value="45" aria-label="視点を横に動かす（180度）">
     <button class="view-btn" id="view-right" aria-label="右を見る">▶</button>
@@ -389,7 +398,7 @@
       <li><b>手</b>は速いけど汚れる。<b>箸・スプーン・フォーク</b>は料理との相性で速さが変わる。</li>
       <li>たまに<b>ハイタッチ</b>や<b>ティッシュ</b>を求められる。手が汚れたままだとバレるので、タオルで拭いてから応えよう。</li>
       <li><b>新聞を読むふり</b>で隠れて食べたり、<b>落として拾うふり</b>で目をそらしたりできる。</li>
-      <li>画面をドラッグすると<b>視点が横に180度</b>動く。左側にタオルやティッシュがあるよ。</li>
+      <li>画面をドラッグすると<b>一人称視点で横に180度</b>くるっと見渡せる。左側にタオルやティッシュがあるよ。</li>
     </ul></div>
     <div class="vol-panel" aria-label="音量設定">
       <div class="vol-row"><label>BGM</label><input type="range" class="vol-bgm" min="1" max="10" step="1" value="5" aria-label="BGMの音量"><span class="vol-val vol-bgm-val">5</span></div>
@@ -786,7 +795,7 @@ function newGame(stage){
     oppState:"back", stateTimer:rand(stage.safe[0],stage.safe[1]), safeKind:"back",
     eventTimer:rand(stage.event[0],stage.event[1]), event:null, eventLeft:0,
     action:null, danger:0, wiping:0, dropCd:0, dropUses:0,
-    pan:0.46, speechTimer:0, glanceSpeechCd:0
+    pan:0.46, panTarget:0.46, panVel:0, speechTimer:0, glanceSpeechCd:0
   };
 }
 
@@ -902,12 +911,21 @@ function panMetrics(){
 function applyPan(){
   if(!G) return;
   var pano=$("pano"), m=panMetrics();
+  var d=G.pan-0.46; /* -0.46..0.54, 0 = facing the table */
   pano.style.height=(100/m.s)+"%";
-  pano.style.transform="translateX("+(-G.pan*m.maxPan)+"px) scale("+m.s+")";
-  $("view-range").value=Math.round(G.pan*100);
+  pano.style.transform="translateX("+(-G.pan*m.maxPan)+"px) scale("+m.s+") rotateY("+(-d*16)+"deg)";
+  /* first-person parallax: foreground sweeps faster than the back wall */
+  var bg=$("decor"); if(bg) bg.style.transform="translateX("+(d*46)+"px)";
+  var opp=$("opp-wrap"); if(opp) opp.style.transform="translateX("+(d*18)+"px) scale("+(1-Math.abs(d)*0.05)+")";
+  var tbl=$("table"); if(tbl) tbl.style.transform="translateX("+(-d*86)+"px) scale("+(1.04-Math.abs(d)*0.04)+")";
+  var pr=$("props"); if(pr) pr.style.transform="translateX("+(-d*54)+"px)";
+  var ctr=$("counter"); if(ctr) ctr.style.transform="translateX("+(d*30)+"px)";
+  var edge=$("fp-table-edge"); if(edge) edge.style.transform="translateX("+(-d*36)+"px)";
+  $("view-range").value=Math.round((G.panTarget!=null?G.panTarget:G.pan)*100);
   $("view-deg").textContent=Math.round(G.pan*180)+"° / 180°";
   updateEdge();
 }
+function setPanTarget(v){ if(G){ G.panTarget=clamp(v,0,1); G.panVel=0; } }
 function updateEdge(){
   if(!G) return;
   var vp=$("scene-viewport"), m=panMetrics();
@@ -917,18 +935,20 @@ function updateEdge(){
   right.className="edge-ind"+(oppCenter>vp.clientWidth-10?" show "+cls:"");
   left.className="edge-ind"+(oppCenter<40?" show "+cls:"");
 }
-function panToOpp(){ if(G){ G.pan=0.46; applyPan(); } }
+function panToOpp(){ setPanTarget(0.46); }
 $("edge-right").addEventListener("click",panToOpp);
 $("edge-left").addEventListener("click",panToOpp);
-$("view-range").addEventListener("input",function(e){ if(G){ G.pan=e.target.value/100; applyPan(); } });
-$("view-left").addEventListener("click",function(){ if(G){ G.pan=clamp(G.pan-.22,0,1); applyPan(); } });
-$("view-right").addEventListener("click",function(){ if(G){ G.pan=clamp(G.pan+.22,0,1); applyPan(); } });
+$("view-range").addEventListener("input",function(e){ setPanTarget(e.target.value/100); });
+$("view-left").addEventListener("click",function(){ if(G) setPanTarget(G.panTarget-.22); });
+$("view-right").addEventListener("click",function(){ if(G) setPanTarget(G.panTarget+.22); });
 (function(){
-  var vp=$("scene-viewport"), dragging=false, startX=0, startPan=0, moved=false;
+  var vp=$("scene-viewport"), dragging=false, startX=0, startPan=0, moved=false, lastX=0, lastT=0, vel=0;
   vp.addEventListener("pointerdown",function(e){
     audio();
     if(e.target.closest(".food")||e.target.closest(".prop")||e.target.closest(".edge-ind")||e.target.closest("#event-banner")) return;
-    dragging=true; moved=false; startX=e.clientX; startPan=G?G.pan:0;
+    dragging=true; moved=false; startX=e.clientX; startPan=G?G.panTarget:0;
+    lastX=e.clientX; lastT=performance.now(); vel=0;
+    if(G) G.panVel=0;
     vp.setPointerCapture(e.pointerId);
   });
   vp.addEventListener("pointermove",function(e){
@@ -936,9 +956,15 @@ $("view-right").addEventListener("click",function(){ if(G){ G.pan=clamp(G.pan+.2
     var maxPan=Math.max(1,panMetrics().maxPan);
     var dx=e.clientX-startX;
     if(Math.abs(dx)>4) moved=true;
-    G.pan=clamp(startPan-dx/maxPan,0,1); applyPan();
+    var now=performance.now(), dtm=Math.max(1,now-lastT);
+    vel=vel*0.65+((lastX-e.clientX)/maxPan)/(dtm/1000)*0.35;
+    lastX=e.clientX; lastT=now;
+    G.panTarget=clamp(startPan-dx/maxPan,0,1);
   });
-  function end(){ dragging=false; }
+  function end(){
+    if(dragging&&G){ G.panVel=clamp(vel,-1.6,1.6); }
+    dragging=false;
+  }
   vp.addEventListener("pointerup",end);
   vp.addEventListener("pointercancel",end);
   vp.addEventListener("contextmenu",function(e){ e.preventDefault(); });
@@ -1188,6 +1214,18 @@ function loop(ts){
   requestAnimationFrame(loop);
   if(lastTs===null){ lastTs=ts; return; }
   var dt=Math.min(0.05,(ts-lastTs)/1000); lastTs=ts;
+  if(G){
+    if(Math.abs(G.panVel)>0.001){
+      G.panTarget=clamp(G.panTarget+G.panVel*dt,0,1);
+      G.panVel*=Math.pow(0.02,dt);
+      if(G.panTarget<=0||G.panTarget>=1) G.panVel=0;
+    }
+    var diff=G.panTarget-G.pan;
+    if(Math.abs(diff)>0.0004){
+      G.pan+=diff*(1-Math.pow(0.0001,dt));
+      applyPan();
+    } else if(G.pan!==G.panTarget){ G.pan=G.panTarget; applyPan(); }
+  }
   if(!G||!G.playing||G.over) return;
   G.elapsed+=dt;
   G.timeLeft-=dt;
@@ -1373,8 +1411,8 @@ document.addEventListener("visibilitychange",function(){
 });
 document.addEventListener("keydown",function(e){
   if(!G||!G.playing) return;
-  if(e.key==="ArrowLeft"){ G.pan=clamp(G.pan-.14,0,1); applyPan(); }
-  else if(e.key==="ArrowRight"){ G.pan=clamp(G.pan+.14,0,1); applyPan(); }
+  if(e.key==="ArrowLeft"){ setPanTarget(G.panTarget-.14); }
+  else if(e.key==="ArrowRight"){ setPanTarget(G.panTarget+.14); }
   else if(e.key==="1"||e.key==="2"||e.key==="3"||e.key==="4"){
     var tools=["hand","chop","spoon","fork"];
     document.querySelector('.tool-btn[data-tool="'+tools[+e.key-1]+'"]').click();

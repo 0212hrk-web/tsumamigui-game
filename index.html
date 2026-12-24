@@ -921,7 +921,7 @@ function newGame(stage){
     oppState:"back", stateTimer:rand(stage.safe[0],stage.safe[1]), safeKind:"back",
     eventTimer:rand(stage.event[0],stage.event[1]), event:null, eventLeft:0,
     action:null, danger:0, wiping:0, dropCd:0, dropUses:0,
-    pan:0.46, panTarget:0.46, panVel:0, speechTimer:0, glanceSpeechCd:0
+    pan:0.50, panTarget:0.50, panVel:0, speechTimer:0, glanceSpeechCd:0
   };
 }
 
@@ -1031,13 +1031,13 @@ function updateStatus(){
 /* ================= pan / view ================= */
 function panMetrics(){
   var w=$("scene-viewport").clientWidth;
-  var s=w<560?0.80:(w<920?0.90:1);
+  var s=w<560?0.60:(w<920?0.90:1);
   return { w:w, s:s, maxPan:Math.max(0,1500*s-w) };
 }
 function applyPan(){
   if(!G) return;
   var pano=$("pano"), m=panMetrics();
-  var d=G.pan-0.46; /* -0.46..0.54, 0 = facing the table */
+  var d=G.pan-0.50; /* -0.46..0.54, 0 = facing the table */
   pano.style.height=(100/m.s)+"%";
   pano.style.transform="translateX("+(-G.pan*m.maxPan)+"px) scale("+m.s+") rotateY("+(-d*16)+"deg)";
   /* first-person parallax: foreground sweeps faster than the back wall */

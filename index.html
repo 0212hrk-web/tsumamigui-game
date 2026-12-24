@@ -343,6 +343,28 @@
     #opp-status{ flex:1 1 auto; }
     .tool-btn,.act-btn{ font-size:13px; min-height:44px; }
   }
+
+  /* ---------- portrait dining table ---------- */
+  #table{ left:340px; width:840px; bottom:-3%; height:63%; }
+  #table-top{ clip-path:polygon(20% 0,80% 0,100% 100%,0 100%); }
+  #opp-wrap{ left:662px; width:196px; bottom:44%; height:50%; }
+  #counter{ left:380px; width:760px; bottom:42%; height:13%; }
+  #foods{ top:0; height:88%; padding:0; display:block; }
+  .food{ position:absolute; width:176px; transform:none !important; }
+  .food .art svg{ width:172px; height:134px; }
+  .food .plate{ width:164px; height:36px; }
+  .food .fname{ font-size:15px; padding:2px 14px; }
+  .food:nth-child(1){ left:3%; top:4%; width:158px; }
+  .food:nth-child(2){ right:3%; top:0%; width:158px; }
+  .food:nth-child(3){ left:35%; top:27%; width:184px; }
+  .food:nth-child(4){ left:1%; top:52%; width:204px; }
+  .food:nth-child(5){ right:1%; top:50%; width:204px; }
+  .food:nth-child(4) .art svg,.food:nth-child(5) .art svg{ width:200px; height:156px; }
+  .food:nth-child(1) .art svg,.food:nth-child(2) .art svg{ width:154px; height:120px; }
+  #drag-bite{ width:132px; }
+  #drag-bite svg{ width:132px; height:102px; }
+  .chair{ width:150px; }
+  .chair.left{ left:196px; } .chair.right{ right:182px; }
 </style>
 </head>
 <body>
@@ -1007,7 +1029,7 @@ function updateStatus(){
 /* ================= pan / view ================= */
 function panMetrics(){
   var w=$("scene-viewport").clientWidth;
-  var s=w<560?0.64:(w<920?0.82:1);
+  var s=w<560?0.80:(w<920?0.90:1);
   return { w:w, s:s, maxPan:Math.max(0,1500*s-w) };
 }
 function applyPan(){
